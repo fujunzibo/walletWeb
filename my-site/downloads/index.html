@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>下载 — Wallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0e17;
+      --bg-card: rgba(15, 23, 42, 0.86);
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.4);
+      --accent-secondary: #8b5cf6;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.2);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.12);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .bg-gradient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.25), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(139, 92, 246, 0.15), transparent);
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 1rem 1.5rem;
+      background: rgba(10, 14, 23, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    nav .back {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    nav .back:hover { color: var(--accent); }
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    .lead {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      line-height: 1.6;
+      margin-bottom: 2.25rem;
+      max-width: 40rem;
+    }
+    .group { margin-bottom: 2.25rem; }
+    .group h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .group .intro {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem 1.4rem 1.2rem;
+      margin-bottom: 0.9rem;
+    }
+    .card.debug { border-color: rgba(251, 191, 36, 0.35); }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem 0.75rem;
+      margin-bottom: 0.7rem;
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 650;
+    }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      color: #bfdbfe;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+    .card.debug .tag {
+      color: var(--warn);
+      background: var(--warn-bg);
+      border-color: rgba(251, 191, 36, 0.4);
+    }
+    .card.asset .tag {
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.12);
+      border-color: rgba(148, 163, 184, 0.28);
+    }
+    .desc {
+      color: #e2e8f0;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+    .card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+    .meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.62rem 1.15rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+    .card.debug .btn {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+    .empty, .error {
+      color: var(--text-muted);
+      text-align: center;
+      padding: 3rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--bg-card);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <nav>
+    <div class="inner">
+      <a class="logo" href="../">Wallet</a>
+      <a class="back" href="../">返回首页</a>
+    </div>
+  </nav>
+  <main>
+    <h1>下载</h1>
+    <p class="lead">每个文件都有用途说明。安装钱包请用浏览器扩展或 Android 正式版，调试包和图片只在需要时再下。</p>
+    <div id="catalog"></div>
+    <p class="error" id="error" style="display:none;">说明列表没有加载出来。请确认 downloads/descriptions.json 可以访问。</p>
+  </main>
+  <script>
+    (function () {
+      var catalog = document.getElementById('catalog');
+      var errorEl = document.getElementById('error');
+
+      fetch('descriptions.json')
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(render)
+        .catch(function () { errorEl.style.display = 'block'; });
+
+      function render(data) {
+        var groups = data.groups || [];
+        if (!groups.length) {
+          errorEl.style.display = 'block';
+          return;
+        }
+        groups.forEach(function (group) {
+          var section = document.createElement('section');
+          section.className = 'group';
+          var heading = document.createElement('h2');
+          heading.textContent = group.title || '';
+          section.appendChild(heading);
+          if (group.intro) {
+            var intro = document.createElement('p');
+            intro.className = 'intro';
+            intro.textContent = group.intro;
+            section.appendChild(intro);
+          }
+          (group.items || []).forEach(function (item) {
+            section.appendChild(renderCard(item));
+          });
+          catalog.appendChild(section);
+        });
+      }
+
+      function renderCard(item) {
+        var card = document.createElement('article');
+        card.className = 'card' + (item.tone && item.tone !== 'primary' ? ' ' + item.tone : '');
+
+        var head = document.createElement('div');
+        head.className = 'card-head';
+        var title = document.createElement('h3');
+        title.textContent = item.title || item.file || '';
+        head.appendChild(title);
+        if (item.tag) {
+          var tag = document.createElement('span');
+          tag.className = 'tag';
+          tag.textContent = item.tag;
+          head.appendChild(tag);
+        }
+        card.appendChild(head);
+
+        if (item.description) {
+          var desc = document.createElement('p');
+          desc.className = 'desc';
+          desc.textContent = item.description;
+          card.appendChild(desc);
+        }
+
+        var foot = document.createElement('div');
+        foot.className = 'card-foot';
+        var meta = document.createElement('div');
+        meta.className = 'meta';
+        var bits = [item.file, item.size, item.date].filter(Boolean);
+        meta.textContent = bits.join('  ·  ');
+        foot.appendChild(meta);
+
+        var link = document.createElement('a');
+        link.className = 'btn';
+        link.href = item.file;
+        link.setAttribute('download', '');
+        link.textContent = '下载';
+        foot.appendChild(link);
+        card.appendChild(foot);
+        return card;
+      }
+    })();
+  </script>
+</body>
+</html>

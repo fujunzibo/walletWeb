@@ -57,13 +57,15 @@ if [[ ! -d "$DOWNLOADS_DIR" ]]; then
   exit 1
 fi
 
-# 排除 checksums.json / checksums.txt 和隐藏文件
+# 排除 checksums.json / checksums.txt / index.html / descriptions.json 和隐藏文件
 shopt -s nullglob
 FILES=()
 for f in "$DOWNLOADS_DIR"/*; do
   [[ -f "$f" ]] || continue
   base=$(basename "$f")
-  [[ "$base" == "checksums.json" || "$base" == "checksums.txt" ]] && continue
+  case "$base" in
+    checksums.json|checksums.txt|index.html|descriptions.json) continue ;;
+  esac
   FILES+=("$f")
 done
 

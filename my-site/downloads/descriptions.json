@@ -1,0 +1,70 @@
+{
+  "groups": [
+    {
+      "title": "软件",
+      "intro": "钱包客户端。扩展需要解压后手动加载，Android 包可直接安装。",
+      "items": [
+        {
+          "file": "aegis-extension-0.1.0.zip",
+          "title": "Aegis 钱包扩展",
+          "tag": "浏览器扩展 · 0.1.0",
+          "size": "7 MB",
+          "date": "2026-11-21",
+          "tone": "primary",
+          "description": "Web3 钱包浏览器扩展。向网页提供以太坊 Provider，并支持 Solana Wallet Standard，Raydium 等 dApp 可以连接这个钱包。下载后解压，在 Chrome 或 Edge 的扩展管理页打开开发者模式，选择「加载已解压的扩展程序」，指向解压后的文件夹。"
+        },
+        {
+          "file": "app-release.apk",
+          "title": "Android 正式版",
+          "tag": "Android · 正式版",
+          "size": "5 MB",
+          "date": "2026-11-18",
+          "tone": "primary",
+          "description": "钱包 Android 客户端的正式安装包，给手机日常使用。用手机浏览器下载 app-release.apk，打开文件即可安装。若系统拦截，允许浏览器安装应用后再继续。"
+        },
+        {
+          "file": "app-debug.apk",
+          "title": "Android 调试版",
+          "tag": "Android · 调试版",
+          "size": "7 MB",
+          "date": "2026-11-21",
+          "tone": "debug",
+          "description": "同一 Android 客户端的调试构建，带调试信息，体积更大，只供开发测试安装。给用户使用时请下载上面的正式版。"
+        }
+      ]
+    },
+    {
+      "title": "配套文件",
+      "intro": "代币元数据和图标，给链上展示和资料引用。",
+      "items": [
+        {
+          "file": "solanaToken.json",
+          "title": "Ukraine Coin 代币元数据",
+          "tag": "Solana · JSON",
+          "size": "161 B",
+          "date": "2026-10-06",
+          "tone": "asset",
+          "description": "Solana Devnet 上 Ukraine Coin 的元数据。名称 Ukraine Coin，符号 UKR，描述为 meme token。image 字段指向同目录的 logo.png。"
+        },
+        {
+          "file": "logo.png",
+          "title": "代币图标",
+          "tag": "图片",
+          "size": "2 MB",
+          "date": "2026-10-06",
+          "tone": "asset",
+          "description": "Ukraine Coin 的图标，solanaToken.json 中的 image 使用这个文件，地址是 https://crywal.best/downloads/logo.png。"
+        },
+        {
+          "file": "UKRlogo.png",
+          "title": "UKR 标志",
+          "tag": "图片",
+          "size": "2 MB",
+          "date": "2026-10-06",
+          "tone": "asset",
+          "description": "Ukraine Coin（UKR）的标志图片，可单独下载。"
+        }
+      ]
+    }
+  ]
+}
