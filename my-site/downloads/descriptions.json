@@ -1,68 +1,222 @@
 {
   "groups": [
     {
-      "title": "软件",
-      "intro": "钱包客户端。扩展需要解压后手动加载，Android 包可直接安装。",
+      "title": {
+        "en": "Software",
+        "zh": "软件",
+        "fr": "Logiciels",
+        "ja": "ソフトウェア",
+        "de": "Software",
+        "ar": "البرامج"
+      },
+      "intro": {
+        "en": "Wallet clients. Unzip the extension and load it manually. The Android package installs directly.",
+        "zh": "钱包客户端。扩展需要解压后手动加载，Android 包可直接安装。",
+        "fr": "Clients du portefeuille. Décompressez l'extension et chargez-la manuellement. Le paquet Android s'installe directement.",
+        "ja": "ウォレットのクライアントです。拡張機能は解凍して手動で読み込みます。Android パッケージはそのままインストールできます。",
+        "de": "Wallet-Clients. Die Erweiterung entpacken und manuell laden. Das Android-Paket lässt sich direkt installieren.",
+        "ar": "عملاء المحفظة. فك ضغط الإضافة وحمّلها يدويًا. حزمة أندرويد تُثبَّت مباشرة."
+      },
       "items": [
         {
           "file": "aegis-extension-0.1.0.zip",
-          "title": "Aegis 钱包扩展",
-          "tag": "浏览器扩展 · 0.1.0",
           "size": "7 MB",
           "date": "2026-11-21",
           "tone": "primary",
-          "description": "Web3 钱包浏览器扩展。向网页提供以太坊 Provider，并支持 Solana Wallet Standard，Raydium 等 dApp 可以连接这个钱包。下载后解压，在 Chrome 或 Edge 的扩展管理页打开开发者模式，选择「加载已解压的扩展程序」，指向解压后的文件夹。"
+          "title": {
+            "en": "Aegis wallet extension",
+            "zh": "Aegis 钱包扩展",
+            "fr": "Extension de portefeuille Aegis",
+            "ja": "Aegis ウォレット拡張",
+            "de": "Aegis-Wallet-Erweiterung",
+            "ar": "إضافة محفظة Aegis"
+          },
+          "tag": {
+            "en": "Browser extension · 0.1.0",
+            "zh": "浏览器扩展 · 0.1.0",
+            "fr": "Extension navigateur · 0.1.0",
+            "ja": "ブラウザ拡張 · 0.1.0",
+            "de": "Browser-Erweiterung · 0.1.0",
+            "ar": "إضافة متصفح · 0.1.0"
+          },
+          "description": {
+            "en": "Web3 wallet browser extension. It provides an Ethereum provider and supports the Solana Wallet Standard, so dApps such as Raydium can connect. Unzip the file, open the extensions page in Chrome or Edge, turn on developer mode, choose Load unpacked, and select the unzipped folder.",
+            "zh": "Web3 钱包浏览器扩展。向网页提供以太坊 Provider，并支持 Solana Wallet Standard，Raydium 等 dApp 可以连接这个钱包。下载后解压，在 Chrome 或 Edge 的扩展管理页打开开发者模式，选择「加载已解压的扩展程序」，指向解压后的文件夹。",
+            "fr": "Extension de portefeuille Web3. Elle fournit un provider Ethereum et prend en charge le Solana Wallet Standard, afin que des dApps comme Raydium puissent s'y connecter. Décompressez le fichier, ouvrez la page des extensions dans Chrome ou Edge, activez le mode développeur, choisissez « Charger l'extension non empaquetée » et indiquez le dossier décompressé.",
+            "ja": "Web3 ウォレットのブラウザ拡張です。イーサリアム Provider をページに提供し、Solana Wallet Standard に対応しているため、Raydium などの dApp から接続できます。zip を解凍し、Chrome または Edge の拡張機能ページでデベロッパーモードをオンにして「パッケージ化されていない拡張機能を読み込む」から、解凍したフォルダを指定してください。",
+            "de": "Web3-Wallet als Browser-Erweiterung. Sie stellt einen Ethereum-Provider bereit und unterstützt den Solana Wallet Standard, sodass dApps wie Raydium eine Verbindung herstellen können. Entpacken Sie die Datei, öffnen Sie die Erweiterungsseite in Chrome oder Edge, aktivieren Sie den Entwicklermodus, wählen Sie „Entpackte Erweiterung laden“ und zeigen Sie auf den entpackten Ordner.",
+            "ar": "إضافة متصفح لمحفظة Web3. توفر مزود Ethereum وتدعم Solana Wallet Standard، بحيث تستطيع تطبيقات مثل Raydium الاتصال بالمحفظة. فك ضغط الملف، ثم افتح صفحة الإضافات في Chrome أو Edge، فعّل وضع المطوّر، واختر «تحميل إضافة غير مضغوطة» وحدد المجلد بعد فك الضغط."
+          }
         },
         {
           "file": "app-release.apk",
-          "title": "Android 正式版",
-          "tag": "Android · 正式版",
           "size": "5 MB",
           "date": "2026-11-18",
           "tone": "primary",
-          "description": "钱包 Android 客户端的正式安装包，给手机日常使用。用手机浏览器下载 app-release.apk，打开文件即可安装。若系统拦截，允许浏览器安装应用后再继续。"
+          "title": {
+            "en": "Android release",
+            "zh": "Android 正式版",
+            "fr": "Version Android officielle",
+            "ja": "Android 正式版",
+            "de": "Android-Release",
+            "ar": "إصدار أندرويد الرسمي"
+          },
+          "tag": {
+            "en": "Android · Release",
+            "zh": "Android · 正式版",
+            "fr": "Android · Version officielle",
+            "ja": "Android · 正式版",
+            "de": "Android · Release",
+            "ar": "Android · إصدار رسمي"
+          },
+          "description": {
+            "en": "Official Android wallet package for everyday use on a phone. Download app-release.apk in the phone browser and open the file to install. If the system blocks it, allow the browser to install apps and continue.",
+            "zh": "钱包 Android 客户端的正式安装包，给手机日常使用。用手机浏览器下载 app-release.apk，打开文件即可安装。若系统拦截，允许浏览器安装应用后再继续。",
+            "fr": "Paquet Android officiel du portefeuille, pour un usage quotidien sur téléphone. Téléchargez app-release.apk dans le navigateur du téléphone, puis ouvrez le fichier pour l'installer. Si le système bloque l'installation, autorisez le navigateur à installer des applications, puis continuez.",
+            "ja": "日常利用向けの Android ウォレット正式パッケージです。スマホのブラウザで app-release.apk をダウンロードし、ファイルを開いてインストールします。システムに止められた場合は、ブラウザからのアプリインストールを許可してから続けてください。",
+            "de": "Offizielles Android-Paket der Wallet für den täglichen Gebrauch auf dem Telefon. Laden Sie app-release.apk im Handy-Browser herunter und öffnen Sie die Datei zur Installation. Wenn das System die Installation blockiert, erlauben Sie dem Browser die App-Installation und fahren Sie fort.",
+            "ar": "حزمة أندرويد الرسمية للمحفظة للاستخدام اليومي على الهاتف. نزّل app-release.apk من متصفح الهاتف وافتح الملف للتثبيت. إذا منع النظام التثبيت، اسمح للمتصفح بتثبيت التطبيقات ثم تابع."
+          }
         },
         {
           "file": "app-debug.apk",
-          "title": "Android 调试版",
-          "tag": "Android · 调试版",
           "size": "7 MB",
           "date": "2026-11-21",
           "tone": "debug",
-          "description": "同一 Android 客户端的调试构建，带调试信息，体积更大，只供开发测试安装。给用户使用时请下载上面的正式版。"
+          "title": {
+            "en": "Android debug build",
+            "zh": "Android 调试版",
+            "fr": "Version Android de débogage",
+            "ja": "Android デバッグ版",
+            "de": "Android-Debug-Build",
+            "ar": "نسخة أندرويد للتصحيح"
+          },
+          "tag": {
+            "en": "Android · Debug",
+            "zh": "Android · 调试版",
+            "fr": "Android · Débogage",
+            "ja": "Android · デバッグ",
+            "de": "Android · Debug",
+            "ar": "Android · تصحيح"
+          },
+          "description": {
+            "en": "Debug build of the same Android client, with debug information and a larger file. For development and testing. For everyday use, download the release package above.",
+            "zh": "同一 Android 客户端的调试构建，带调试信息，体积更大，只供开发测试安装。给用户使用时请下载上面的正式版。",
+            "fr": "Build de débogage du même client Android, avec des informations de débogage et un fichier plus volumineux. Réservé au développement et aux tests. Pour un usage courant, téléchargez la version officielle ci-dessus.",
+            "ja": "同じ Android クライアントのデバッグビルドです。デバッグ情報を含み、ファイルサイズも大きめです。開発とテスト用です。普段使う場合は上の正式版をダウンロードしてください。",
+            "de": "Debug-Build desselben Android-Clients, mit Debug-Informationen und größerer Datei. Für Entwicklung und Tests. Für den Alltag die Release-Version oben herunterladen.",
+            "ar": "نسخة تصحيح من عميل أندرويد نفسه، تتضمن معلومات تصحيح وحجمًا أكبر. للتطوير والاختبار. للاستخدام اليومي نزّل الإصدار الرسمي أعلاه."
+          }
         }
       ]
     },
     {
-      "title": "配套文件",
-      "intro": "代币元数据和图标，给链上展示和资料引用。",
+      "title": {
+        "en": "Supporting files",
+        "zh": "配套文件",
+        "fr": "Fichiers associés",
+        "ja": "関連ファイル",
+        "de": "Begleitdateien",
+        "ar": "ملفات مرافقة"
+      },
+      "intro": {
+        "en": "Token metadata and icons, for on-chain display and references.",
+        "zh": "代币元数据和图标，给链上展示和资料引用。",
+        "fr": "Métadonnées et icônes du jeton, pour l'affichage on-chain et les références.",
+        "ja": "トークンのメタデータとアイコンです。オンチェーン表示や資料からの参照に使います。",
+        "de": "Token-Metadaten und Symbole für die On-Chain-Anzeige und für Verweise.",
+        "ar": "بيانات وصفية وأيقونات للرمز، للعرض على السلسلة والمراجع."
+      },
       "items": [
         {
           "file": "solanaToken.json",
-          "title": "Ukraine Coin 代币元数据",
-          "tag": "Solana · JSON",
           "size": "161 B",
           "date": "2026-10-06",
           "tone": "asset",
-          "description": "Solana Devnet 上 Ukraine Coin 的元数据。名称 Ukraine Coin，符号 UKR，描述为 meme token。image 字段指向同目录的 logo.png。"
+          "title": {
+            "en": "Ukraine Coin token metadata",
+            "zh": "Ukraine Coin 代币元数据",
+            "fr": "Métadonnées du jeton Ukraine Coin",
+            "ja": "Ukraine Coin トークンメタデータ",
+            "de": "Ukraine-Coin-Token-Metadaten",
+            "ar": "بيانات رمز Ukraine Coin"
+          },
+          "tag": {
+            "en": "Solana · JSON",
+            "zh": "Solana · JSON",
+            "fr": "Solana · JSON",
+            "ja": "Solana · JSON",
+            "de": "Solana · JSON",
+            "ar": "Solana · JSON"
+          },
+          "description": {
+            "en": "Metadata for Ukraine Coin on Solana Devnet. The name is Ukraine Coin, the symbol is UKR, and it is described as a meme token. The image field points to logo.png in this folder.",
+            "zh": "Solana Devnet 上 Ukraine Coin 的元数据。名称 Ukraine Coin，符号 UKR，描述为 meme token。image 字段指向同目录的 logo.png。",
+            "fr": "Métadonnées d'Ukraine Coin sur Solana Devnet. Le nom est Ukraine Coin, le symbole est UKR, et la description indique un meme token. Le champ image pointe vers logo.png dans ce dossier.",
+            "ja": "Solana Devnet 上の Ukraine Coin のメタデータです。名称は Ukraine Coin、シンボルは UKR、説明は meme token です。image フィールドはこのフォルダの logo.png を指します。",
+            "de": "Metadaten von Ukraine Coin auf Solana Devnet. Der Name ist Ukraine Coin, das Symbol ist UKR, beschrieben als Meme-Token. Das Feld image verweist auf logo.png in diesem Ordner.",
+            "ar": "بيانات Ukraine Coin على Solana Devnet. الاسم Ukraine Coin، والرمز UKR، والوصف meme token. حقل image يشير إلى logo.png في هذا المجلد."
+          }
         },
         {
           "file": "logo.png",
-          "title": "代币图标",
-          "tag": "图片",
           "size": "2 MB",
           "date": "2026-10-06",
           "tone": "asset",
-          "description": "Ukraine Coin 的图标，solanaToken.json 中的 image 使用这个文件，地址是 https://crywal.best/downloads/logo.png。"
+          "title": {
+            "en": "Token icon",
+            "zh": "代币图标",
+            "fr": "Icône du jeton",
+            "ja": "トークンアイコン",
+            "de": "Token-Symbol",
+            "ar": "أيقونة الرمز"
+          },
+          "tag": {
+            "en": "Image",
+            "zh": "图片",
+            "fr": "Image",
+            "ja": "画像",
+            "de": "Bild",
+            "ar": "صورة"
+          },
+          "description": {
+            "en": "Icon for Ukraine Coin. The image field in solanaToken.json uses this file: https://crywal.best/downloads/logo.png.",
+            "zh": "Ukraine Coin 的图标，solanaToken.json 中的 image 使用这个文件，地址是 https://crywal.best/downloads/logo.png。",
+            "fr": "Icône d'Ukraine Coin. Le champ image de solanaToken.json utilise ce fichier : https://crywal.best/downloads/logo.png.",
+            "ja": "Ukraine Coin のアイコンです。solanaToken.json の image はこのファイルを使います。アドレスは https://crywal.best/downloads/logo.png です。",
+            "de": "Symbol von Ukraine Coin. Das Feld image in solanaToken.json verwendet diese Datei: https://crywal.best/downloads/logo.png.",
+            "ar": "أيقونة Ukraine Coin. حقل image في solanaToken.json يستخدم هذا الملف: https://crywal.best/downloads/logo.png."
+          }
         },
         {
           "file": "UKRlogo.png",
-          "title": "UKR 标志",
-          "tag": "图片",
           "size": "2 MB",
           "date": "2026-10-06",
           "tone": "asset",
-          "description": "Ukraine Coin（UKR）的标志图片，可单独下载。"
+          "title": {
+            "en": "UKR logo",
+            "zh": "UKR 标志",
+            "fr": "Logo UKR",
+            "ja": "UKR ロゴ",
+            "de": "UKR-Logo",
+            "ar": "شعار UKR"
+          },
+          "tag": {
+            "en": "Image",
+            "zh": "图片",
+            "fr": "Image",
+            "ja": "画像",
+            "de": "Bild",
+            "ar": "صورة"
+          },
+          "description": {
+            "en": "Logo image for Ukraine Coin (UKR). It can be downloaded on its own.",
+            "zh": "Ukraine Coin（UKR）的标志图片，可单独下载。",
+            "fr": "Image du logo d'Ukraine Coin (UKR). Elle peut être téléchargée séparément.",
+            "ja": "Ukraine Coin（UKR）のロゴ画像です。単体でダウンロードできます。",
+            "de": "Logo-Bild von Ukraine Coin (UKR). Kann einzeln heruntergeladen werden.",
+            "ar": "صورة شعار Ukraine Coin ‏(UKR). يمكن تنزيلها وحدها."
+          }
         }
       ]
     }

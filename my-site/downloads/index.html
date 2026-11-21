@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>下载 — Wallet</title>
+  <title>Downloads — Wallet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-dark: #0a0e17;
@@ -22,7 +22,7 @@
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Outfit', 'Noto Sans Arabic', 'Microsoft YaHei', 'Yu Gothic', sans-serif;
       background: var(--bg-dark);
       color: var(--text);
       min-height: 100vh;
@@ -50,6 +50,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 1rem;
     }
     .logo {
       font-weight: 700;
@@ -60,12 +61,34 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
     nav .back {
       color: var(--text-muted);
       text-decoration: none;
       font-size: 0.92rem;
     }
     nav .back:hover { color: var(--accent); }
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      gap: 0.15rem;
+    }
+    .lang-switcher a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.25rem 0.45rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+    .lang-switcher a:hover { color: var(--accent); }
+    .lang-switcher a.active { color: var(--accent); font-weight: 600; }
+    body[dir="rtl"] main { text-align: right; }
     main {
       max-width: 880px;
       margin: 0 auto;
@@ -83,6 +106,7 @@
       margin-bottom: 2.25rem;
       max-width: 40rem;
     }
+    body[dir="rtl"] .lead { margin-left: auto; }
     .group { margin-bottom: 2.25rem; }
     .group h2 {
       font-size: 1.05rem;
@@ -178,7 +202,7 @@
       border: 1px solid var(--border);
       box-shadow: none;
     }
-    .empty, .error {
+    .error {
       color: var(--text-muted);
       text-align: center;
       padding: 3rem 1.5rem;
@@ -193,41 +217,146 @@
   <nav>
     <div class="inner">
       <a class="logo" href="../">Wallet</a>
-      <a class="back" href="../">返回首页</a>
+      <div class="nav-actions">
+        <a class="back" id="back" href="../">Back to home</a>
+        <div class="lang-switcher" aria-label="Language">
+          <a href="#" data-lang="en" class="lang-link">EN</a>
+          <a href="#" data-lang="zh" class="lang-link">简</a>
+          <a href="#" data-lang="fr" class="lang-link">FR</a>
+          <a href="#" data-lang="ja" class="lang-link">JA</a>
+          <a href="#" data-lang="de" class="lang-link">DE</a>
+          <a href="#" data-lang="ar" class="lang-link">AR</a>
+        </div>
+      </div>
     </div>
   </nav>
   <main>
-    <h1>下载</h1>
-    <p class="lead">每个文件都有用途说明。安装钱包请用浏览器扩展或 Android 正式版，调试包和图片只在需要时再下。</p>
+    <h1 id="heading">Downloads</h1>
+    <p class="lead" id="lead"></p>
     <div id="catalog"></div>
-    <p class="error" id="error" style="display:none;">说明列表没有加载出来。请确认 downloads/descriptions.json 可以访问。</p>
+    <p class="error" id="error" style="display:none;"></p>
   </main>
   <script>
     (function () {
+      var UI = {
+        en: {
+          title: 'Downloads — Wallet',
+          back: 'Back to home',
+          heading: 'Downloads',
+          lead: 'Each file includes a short description. Install the wallet with the browser extension or the Android release. Use the debug build and images only when you need them.',
+          download: 'Download',
+          error: 'Could not load the file list. Check that downloads/descriptions.json is available.'
+        },
+        zh: {
+          title: '下载 — Wallet',
+          back: '返回首页',
+          heading: '下载',
+          lead: '每个文件都有用途说明。安装钱包请用浏览器扩展或 Android 正式版，调试包和图片只在需要时再下。',
+          download: '下载',
+          error: '说明列表没有加载出来。请确认 downloads/descriptions.json 可以访问。'
+        },
+        fr: {
+          title: 'Téléchargements — Wallet',
+          back: "Retour à l'accueil",
+          heading: 'Téléchargements',
+          lead: "Chaque fichier est accompagné d'une description. Installez le portefeuille avec l'extension de navigateur ou la version Android officielle. Le build de débogage et les images ne servent qu'en cas de besoin.",
+          download: 'Télécharger',
+          error: 'Impossible de charger la liste. Vérifiez que downloads/descriptions.json est accessible.'
+        },
+        ja: {
+          title: 'ダウンロード — Wallet',
+          back: 'ホームに戻る',
+          heading: 'ダウンロード',
+          lead: '各ファイルに用途の説明があります。ウォレットはブラウザ拡張か Android 正式版でインストールしてください。デバッグ版と画像は必要なときだけダウンロードしてください。',
+          download: 'ダウンロード',
+          error: '説明一覧を読み込めませんでした。downloads/descriptions.json にアクセスできるか確認してください。'
+        },
+        de: {
+          title: 'Downloads — Wallet',
+          back: 'Zur Startseite',
+          heading: 'Downloads',
+          lead: 'Jede Datei hat eine kurze Beschreibung. Installieren Sie die Wallet mit der Browser-Erweiterung oder der Android-Release-Version. Debug-Build und Bilder nur bei Bedarf herunterladen.',
+          download: 'Herunterladen',
+          error: 'Die Dateiliste konnte nicht geladen werden. Prüfen Sie, ob downloads/descriptions.json erreichbar ist.'
+        },
+        ar: {
+          title: 'التنزيلات — Wallet',
+          back: 'العودة إلى الرئيسية',
+          heading: 'التنزيلات',
+          lead: 'لكل ملف وصف قصير. ثبّت المحفظة عبر إضافة المتصفح أو إصدار أندرويد الرسمي. استخدم نسخة التصحيح والصور عند الحاجة فقط.',
+          download: 'تنزيل',
+          error: 'تعذر تحميل قائمة الملفات. تأكد من إمكانية الوصول إلى downloads/descriptions.json.'
+        }
+      };
+
+      var HTML_LANG = { en: 'en', zh: 'zh-CN', fr: 'fr', ja: 'ja', de: 'de', ar: 'ar' };
       var catalog = document.getElementById('catalog');
       var errorEl = document.getElementById('error');
+      var currentLang = localStorage.getItem('lang') || 'en';
+      if (!UI[currentLang]) currentLang = 'en';
+      var catalogData = null;
+
+      document.querySelectorAll('.lang-link').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          applyLang(a.dataset.lang);
+        });
+      });
+
+      applyLang(currentLang);
 
       fetch('descriptions.json')
         .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-        .then(render)
-        .catch(function () { errorEl.style.display = 'block'; });
+        .then(function (data) {
+          catalogData = data;
+          render();
+        })
+        .catch(function () {
+          errorEl.style.display = 'block';
+        });
 
-      function render(data) {
-        var groups = data.groups || [];
+      function applyLang(lang) {
+        if (!UI[lang]) return;
+        currentLang = lang;
+        localStorage.setItem('lang', lang);
+        document.documentElement.lang = HTML_LANG[lang] || lang;
+        document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.title = UI[lang].title;
+        document.getElementById('back').textContent = UI[lang].back;
+        document.getElementById('heading').textContent = UI[lang].heading;
+        document.getElementById('lead').textContent = UI[lang].lead;
+        errorEl.textContent = UI[lang].error;
+        document.querySelectorAll('.lang-link').forEach(function (a) {
+          a.classList.toggle('active', a.dataset.lang === lang);
+        });
+        if (catalogData) render();
+      }
+
+      function pick(value) {
+        if (value == null) return '';
+        if (typeof value === 'string') return value;
+        return value[currentLang] || value.en || '';
+      }
+
+      function render() {
+        var groups = (catalogData && catalogData.groups) || [];
+        catalog.textContent = '';
         if (!groups.length) {
           errorEl.style.display = 'block';
           return;
         }
+        errorEl.style.display = 'none';
         groups.forEach(function (group) {
           var section = document.createElement('section');
           section.className = 'group';
           var heading = document.createElement('h2');
-          heading.textContent = group.title || '';
+          heading.textContent = pick(group.title);
           section.appendChild(heading);
-          if (group.intro) {
+          var introText = pick(group.intro);
+          if (introText) {
             var intro = document.createElement('p');
             intro.className = 'intro';
-            intro.textContent = group.intro;
+            intro.textContent = introText;
             section.appendChild(intro);
           }
           (group.items || []).forEach(function (item) {
@@ -244,20 +373,22 @@
         var head = document.createElement('div');
         head.className = 'card-head';
         var title = document.createElement('h3');
-        title.textContent = item.title || item.file || '';
+        title.textContent = pick(item.title) || item.file || '';
         head.appendChild(title);
-        if (item.tag) {
+        var tagText = pick(item.tag);
+        if (tagText) {
           var tag = document.createElement('span');
           tag.className = 'tag';
-          tag.textContent = item.tag;
+          tag.textContent = tagText;
           head.appendChild(tag);
         }
         card.appendChild(head);
 
-        if (item.description) {
+        var descText = pick(item.description);
+        if (descText) {
           var desc = document.createElement('p');
           desc.className = 'desc';
-          desc.textContent = item.description;
+          desc.textContent = descText;
           card.appendChild(desc);
         }
 
@@ -273,7 +404,7 @@
         link.className = 'btn';
         link.href = item.file;
         link.setAttribute('download', '');
-        link.textContent = '下载';
+        link.textContent = UI[currentLang].download;
         foot.appendChild(link);
         card.appendChild(foot);
         return card;
