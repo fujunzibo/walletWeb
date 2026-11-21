@@ -2,7 +2,7 @@
   "name": "web",
   "private": true,
   "scripts": {
-    "dev": "npx serve -l 8080",
-    "start": "npx serve -l 8080"
+    "dev": "node init && npx serve -l 8080",
+    "start": "node init && npx serve -l 8080"
   }
 }
