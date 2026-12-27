@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wallet — Secure Download</title>
+  <title>Aegis — Secure Download</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
@@ -99,12 +102,64 @@
       justify-content: space-between;
     }
     nav .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.62rem;
+      text-decoration: none;
+      color: inherit;
+    }
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      flex: none;
+      object-fit: contain;
+      display: block;
+    }
+    .logo-word {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      line-height: 1;
+    }
+    .logo-name {
       font-weight: 700;
-      font-size: 1.25rem;
-      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      font-size: 1.22rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: linear-gradient(115deg, #dbeafe 0%, #60a5fa 38%, #818cf8 72%, #c4b5fd 100%);
       -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
       background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .logo-sub {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      padding-inline-start: 0.55rem;
+      border-inline-start: 1px solid rgba(148, 163, 184, 0.38);
+    }
+    html[lang="ja"] .logo-sub,
+    html[lang="zh"] .logo-sub,
+    html[lang="ar"] .logo-sub {
+      letter-spacing: 0.04em;
+      text-transform: none;
+    }
+    @media (max-width: 720px) {
+      nav .inner { flex-wrap: wrap; gap: 0.55rem 0.8rem; }
+      .nav-links { width: 100%; justify-content: flex-start; }
+      nav a { margin-left: 0; margin-right: 0.9rem; }
+      body[dir="rtl"] nav a { margin-right: 0; margin-left: 0.9rem; }
+      .lang-switcher { margin-left: 0.2rem; }
+      .logo-sub { display: none; }
+      .logo-name { letter-spacing: 0.1em; font-size: 1.05rem; }
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
     nav a {
       color: var(--text-muted);
@@ -382,8 +437,14 @@
 
   <nav id="nav">
     <div class="inner">
-      <span class="logo" data-i18n="nav.logo">Wallet</span>
-      <div style="display:flex;align-items:center;">
+      <span class="logo" aria-label="Aegis Wallet">
+        <img class="logo-mark" src="aegis-icon.png" alt="">
+        <span class="logo-word">
+          <span class="logo-name">Aegis</span>
+          <span class="logo-sub" data-i18n="nav.logo">Wallet</span>
+        </span>
+      </span>
+      <div class="nav-links">
         <a href="#features" data-i18n="nav.features">Features</a>
         <a href="#downloads" data-i18n="nav.downloads">Downloads</a>
         <div class="lang-switcher" aria-label="Language">
@@ -454,7 +515,7 @@
   <script>
     const TRANSLATIONS = {
       en: {
-        title: 'Wallet — Secure Download',
+        title: 'Aegis — Secure Download',
         nav: { logo: 'Wallet', features: 'Features', downloads: 'Downloads' },
         hero: { badge: 'Secure · Open · Verifiable', title1: 'Professional software', title2: 'Secure download', subtitle: 'A fully decentralized DEX wallet. Multi‑platform clients.', cta: 'Download now ↓', scrollHint: 'Scroll for more' },
         features: { title: 'Why choose us', subtitle: 'Secure, transparent, easy to use' },
@@ -467,8 +528,8 @@
         btnCopy: 'Copy checksum', btnCopied: 'Copied', btnDownload: 'Download'
       },
       fr: {
-        title: 'Produit — Téléchargement sécurisé',
-        nav: { logo: 'Produit', features: 'Fonctionnalités', downloads: 'Téléchargements' },
+        title: 'Aegis — Téléchargement sécurisé',
+        nav: { logo: 'Portefeuille', features: 'Fonctionnalités', downloads: 'Téléchargements' },
         hero: { badge: 'Sécurisé · Ouvert · Vérifiable', title1: 'Logiciel professionnel', title2: 'Téléchargement sécurisé', subtitle: 'Portefeuille DEX entièrement décentralisé. Clients multi‑plateformes.', cta: 'Télécharger ↓', scrollHint: 'Défiler pour en savoir plus' },
         features: { title: 'Pourquoi nous choisir', subtitle: 'Sécurisé, transparent, facile à utiliser' },
         feature1: { title: 'HTTPS et vérification d\'intégrité', desc: 'HTTPS et hachages SHA256 pour vérifier les téléchargements et prévenir la falsification.' },
@@ -480,8 +541,8 @@
         btnCopy: 'Copier la somme', btnCopied: 'Copié', btnDownload: 'Télécharger'
       },
       ja: {
-        title: '製品 — 安全なダウンロード',
-        nav: { logo: '製品', features: '機能', downloads: 'ダウンロード' },
+        title: 'Aegis — 安全なダウンロード',
+        nav: { logo: 'ウォレット', features: '機能', downloads: 'ダウンロード' },
         hero: { badge: '安全・オープン・検証可能', title1: 'プロ向けソフトウェア', title2: '安全なダウンロード', subtitle: '完全分散型DEXウォレット。マルチプラットフォームクライアント。', cta: '今すぐダウンロード ↓', scrollHint: 'スクロールして詳細を見る' },
         features: { title: '選ばれる理由', subtitle: '安全・透明・使いやすい' },
         feature1: { title: 'HTTPSと完全性チェック', desc: 'HTTPSとSHA256ハッシュでダウンロードを検証し、改ざんを防ぎます。' },
@@ -493,8 +554,8 @@
         btnCopy: 'チェックサムをコピー', btnCopied: 'コピーしました', btnDownload: 'ダウンロード'
       },
       de: {
-        title: 'Produkt — Sichere Downloads',
-        nav: { logo: 'Produkt', features: 'Funktionen', downloads: 'Downloads' },
+        title: 'Aegis — Sichere Downloads',
+        nav: { logo: 'Wallet', features: 'Funktionen', downloads: 'Downloads' },
         hero: { badge: 'Sicher · Offen · Überprüfbar', title1: 'Professionelle Software', title2: 'Sicherer Download', subtitle: 'Eine vollständig dezentrale DEX-Wallet. Multi‑Plattform-Clients.', cta: 'Jetzt herunterladen ↓', scrollHint: 'Weiter scrollen' },
         features: { title: 'Warum wir', subtitle: 'Sicher, transparent, einfach' },
         feature1: { title: 'HTTPS & Integritätsprüfung', desc: 'HTTPS und SHA256-Hashes zur Überprüfung von Downloads und zum Schutz vor Manipulation.' },
@@ -506,8 +567,8 @@
         btnCopy: 'Prüfsumme kopieren', btnCopied: 'Kopiert', btnDownload: 'Download'
       },
       ar: {
-        title: 'المنتج — تنزيل آمن',
-        nav: { logo: 'المنتج', features: 'الميزات', downloads: 'التنزيلات' },
+        title: 'Aegis — تنزيل آمن',
+        nav: { logo: 'محفظة', features: 'الميزات', downloads: 'التنزيلات' },
         hero: { badge: 'آمن · مفتوح · قابل للتحقق', title1: 'برمجيات احترافية', title2: 'تنزيل آمن', subtitle: 'محفظة DEX لامركزية بالكامل. عملاء متعددو المنصات.', cta: 'تنزيل الآن ↓', scrollHint: 'مرر للمزيد' },
         features: { title: 'لماذا نحن', subtitle: 'آمن، شفاف، سهل الاستخدام' },
         feature1: { title: 'HTTPS والتحقق من السلامة', desc: 'HTTPS ومجاميع SHA256 للتحقق من التنزيلات ومنع العبث.' },
@@ -519,7 +580,7 @@
         btnCopy: 'نسخ المجموع', btnCopied: 'تم النسخ', btnDownload: 'تنزيل'
       },
       zh: {
-        title: '钱包 — 安全下载',
+        title: 'Aegis — 安全下载',
         nav: { logo: '钱包', features: '功能', downloads: '下载' },
         hero: { badge: '安全 · 开放 · 可验证', title1: '专业软件', title2: '安全下载', subtitle: '完全去中心化 DEX 钱包。多平台客户端。', cta: '立即下载 ↓', scrollHint: '向下滚动了解更多' },
         features: { title: '为什么选择我们', subtitle: '安全、透明、易用' },

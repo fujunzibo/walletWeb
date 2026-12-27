@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Downloads — Wallet</title>
+  <title>Downloads — Aegis</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
@@ -53,13 +56,53 @@
       gap: 1rem;
     }
     .logo {
-      font-weight: 700;
-      font-size: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
       text-decoration: none;
-      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: inherit;
+    }
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      flex: none;
+      object-fit: contain;
+      display: block;
+    }
+    .logo-word {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      line-height: 1;
+    }
+    .logo-name {
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: linear-gradient(115deg, #dbeafe 0%, #60a5fa 38%, #818cf8 72%, #c4b5fd 100%);
       -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
       background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .logo-sub {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      padding-inline-start: 0.5rem;
+      border-inline-start: 1px solid rgba(148, 163, 184, 0.38);
+    }
+    html[lang="ja"] .logo-sub,
+    html[lang="zh-CN"] .logo-sub,
+    html[lang="ar"] .logo-sub {
+      letter-spacing: 0.04em;
+      text-transform: none;
+    }
+    @media (max-width: 640px) {
+      .logo-sub { display: none; }
+      .logo-name { letter-spacing: 0.1em; font-size: 1rem; }
     }
     .nav-actions {
       display: flex;
@@ -216,7 +259,13 @@
   <div class="bg-gradient"></div>
   <nav>
     <div class="inner">
-      <a class="logo" href="../">Wallet</a>
+      <a class="logo" href="../" aria-label="Aegis Wallet">
+        <img class="logo-mark" src="../aegis-icon.png" alt="">
+        <span class="logo-word">
+          <span class="logo-name">Aegis</span>
+          <span class="logo-sub" id="logo-sub">Wallet</span>
+        </span>
+      </a>
       <div class="nav-actions">
         <a class="back" id="back" href="../">Back to home</a>
         <div class="lang-switcher" aria-label="Language">
@@ -240,7 +289,8 @@
     (function () {
       var UI = {
         en: {
-          title: 'Downloads — Wallet',
+          title: 'Downloads — Aegis',
+          logoSub: 'Wallet',
           back: 'Back to home',
           heading: 'Downloads',
           lead: 'Each file includes a short description. Install the wallet with the browser extension or the Android release. Use the debug build and images only when you need them.',
@@ -248,7 +298,8 @@
           error: 'Could not load the file list. Check that downloads/descriptions.json is available.'
         },
         zh: {
-          title: '下载 — Wallet',
+          title: '下载 — Aegis',
+          logoSub: '钱包',
           back: '返回首页',
           heading: '下载',
           lead: '每个文件都有用途说明。安装钱包请用浏览器扩展或 Android 正式版，调试包和图片只在需要时再下。',
@@ -256,7 +307,8 @@
           error: '说明列表没有加载出来。请确认 downloads/descriptions.json 可以访问。'
         },
         fr: {
-          title: 'Téléchargements — Wallet',
+          title: 'Téléchargements — Aegis',
+          logoSub: 'Portefeuille',
           back: "Retour à l'accueil",
           heading: 'Téléchargements',
           lead: "Chaque fichier est accompagné d'une description. Installez le portefeuille avec l'extension de navigateur ou la version Android officielle. Le build de débogage et les images ne servent qu'en cas de besoin.",
@@ -264,7 +316,8 @@
           error: 'Impossible de charger la liste. Vérifiez que downloads/descriptions.json est accessible.'
         },
         ja: {
-          title: 'ダウンロード — Wallet',
+          title: 'ダウンロード — Aegis',
+          logoSub: 'ウォレット',
           back: 'ホームに戻る',
           heading: 'ダウンロード',
           lead: '各ファイルに用途の説明があります。ウォレットはブラウザ拡張か Android 正式版でインストールしてください。デバッグ版と画像は必要なときだけダウンロードしてください。',
@@ -272,7 +325,8 @@
           error: '説明一覧を読み込めませんでした。downloads/descriptions.json にアクセスできるか確認してください。'
         },
         de: {
-          title: 'Downloads — Wallet',
+          title: 'Downloads — Aegis',
+          logoSub: 'Wallet',
           back: 'Zur Startseite',
           heading: 'Downloads',
           lead: 'Jede Datei hat eine kurze Beschreibung. Installieren Sie die Wallet mit der Browser-Erweiterung oder der Android-Release-Version. Debug-Build und Bilder nur bei Bedarf herunterladen.',
@@ -280,7 +334,8 @@
           error: 'Die Dateiliste konnte nicht geladen werden. Prüfen Sie, ob downloads/descriptions.json erreichbar ist.'
         },
         ar: {
-          title: 'التنزيلات — Wallet',
+          title: 'التنزيلات — Aegis',
+          logoSub: 'محفظة',
           back: 'العودة إلى الرئيسية',
           heading: 'التنزيلات',
           lead: 'لكل ملف وصف قصير. ثبّت المحفظة عبر إضافة المتصفح أو إصدار أندرويد الرسمي. استخدم نسخة التصحيح والصور عند الحاجة فقط.',
@@ -323,6 +378,7 @@
         document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
         document.title = UI[lang].title;
         document.getElementById('back').textContent = UI[lang].back;
+        document.getElementById('logo-sub').textContent = UI[lang].logoSub;
         document.getElementById('heading').textContent = UI[lang].heading;
         document.getElementById('lead').textContent = UI[lang].lead;
         errorEl.textContent = UI[lang].error;
